@@ -1,6 +1,7 @@
 'use client'
 
 import { CornerCrosshairs } from '@/components/crosshair'
+import { ScrambleText } from './scramble-text'
 
 const SOCIALS = [
   { label: 'GITHUB', href: 'https://github.com/Timmy-tek' },
@@ -28,7 +29,8 @@ export function Contact() {
           className="font-display leading-[0.85] text-ink"
           style={{ fontSize: 'clamp(3.5rem, 13vw, 11rem)' }}
         >
-          LET&apos;S BUILD<span className="blink-red">_</span>
+          <ScrambleText text="LET'S BUILD" trigger="onScroll" />
+          <span className="blink-red">_</span>
         </h2>
 
         <div className="mt-12 grid grid-cols-1 gap-12 border-t border-line pt-10 md:grid-cols-12">
@@ -48,7 +50,7 @@ export function Contact() {
             </a>
 
             <div className="mt-10 max-w-md border-t border-line">
-              {SOCIALS.map((s) => (
+              {SOCIALS.map((s, i) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -56,7 +58,7 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between border-b border-line py-3 font-mono text-sm uppercase tracking-[0.15em] text-ink transition-colors hover:text-red"
                 >
-                  {s.label}
+                  <ScrambleText text={s.label} trigger="onScroll" autoStartDelay={i * 50} />
                   <span className="text-red opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100">
                     →
                   </span>

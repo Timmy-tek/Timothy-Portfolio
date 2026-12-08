@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect } from 'react'
 import Image from 'next/image'
 import { X, ExternalLink, CodeXml } from 'lucide-react'
+import { ScrambleText } from './scramble-text'
 
 type Category = 'WEBSITE' | 'MOBILE' | 'FULLSTACK'
 
@@ -167,7 +168,9 @@ export function Projects() {
         <div className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-ink">
           <span className="text-red">[</span> FIG. 05 — WORK <span className="text-red">]</span>
         </div>
-        <h2 className="mb-10 font-display text-4xl text-ink md:text-6xl">SELECTED_WORK</h2>
+        <h2 className="mb-10 font-display text-4xl text-ink md:text-6xl">
+          <ScrambleText text="SELECTED_WORK" trigger="onScroll" autoStartDelay={0} duration={200}  />
+        </h2>
 
         {/* filter tabs */}
         <div className="mb-10 flex flex-wrap gap-6 border-b border-line pb-4">
@@ -177,7 +180,7 @@ export function Projects() {
               onClick={() => setFilter(f)}
               className="group relative font-mono text-[0.7rem] uppercase tracking-[0.15em] text-ink transition-colors hover:text-red"
             >
-              [ {f} ]
+              [ <ScrambleText text={f} scrambleOnlyOnHover /> ]
               <span
                 className={`absolute -bottom-4 left-1/2 h-px -translate-x-1/2 bg-red transition-all duration-200 ${
                   filter === f ? 'w-4' : 'w-0 group-hover:w-4'
@@ -326,7 +329,9 @@ function ProjectCard({ project, index, onClick }: { project: Project; index: num
 
       {/* name */}
       <div className="px-3 pt-4">
-        <h3 className="font-display text-2xl text-ink group-hover:text-[var(--hover-color1)] ">{project.name}</h3>
+        <h3 className="font-display text-2xl text-ink group-hover:text-[var(--hover-color1)] ">
+          <ScrambleText text={project.name} trigger="onScroll" autoStartDelay={index * 100} />
+        </h3>
       </div>
 
       {/* screenshot */}

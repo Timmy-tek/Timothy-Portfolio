@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { gsap } from '@/lib/gsap'
 import { CornerCrosshairs } from '@/components/crosshair'
+import { ScrambleText } from '@/components/scramble-text'
 
 const WORD = 'TIMMY'.split('')
 
@@ -43,7 +44,7 @@ export function Hero() {
         <div className="flex flex-1 flex-col justify-center py-10">
           <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted">
             <span className="text-red">*</span>
-            <span>Creative Dev + UI Designer</span>
+            <ScrambleText text="Creative Dev + UI Designer" duration={1000} trigger="onMount" autoStartDelay={2000} />
           </div>
 
           <h1
@@ -54,7 +55,7 @@ export function Hero() {
           >
             {WORD.map((ch, i) => (
               <span key={i} className="hero-letter inline-block will-change-transform">
-                {ch}
+                 <ScrambleText text={ch} trigger="onScroll" autoStartDelay={2000} duration={1000} scrambleSpeed={1}/>
               </span>
             ))}
           </h1>
@@ -64,11 +65,11 @@ export function Hero() {
             <div className="border-line py-6 md:col-span-8 md:border-r md:pr-8">
               <p className="max-w-xl text-pretty text-lg leading-relaxed text-ink md:text-xl">
                 {/*The reinvention of interfaces through code as craft.*/}
-                Adegbola Timothy
+                <ScrambleText text="Adegbola Timothy" trigger="onScroll" autoStartDelay={2000} duration={1000} scrambleSpeed={1}/>
               </p>
               <p className="mt-3 font-mono text-xs italic tracking-wide text-muted">
                 {/*/ a design + engineering practice /*/}
-                / making the world look better /
+                 <ScrambleText text="/ making the world look better /" trigger="onScroll" autoStartDelay={2000} duration={2000} scrambleSpeed={1}/>
               </p>
             </div>
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
+import { ScrambleText } from './scramble-text'
 
 type Cat = 'MOBILE' | 'WEB' | 'BRANDING'
 
@@ -58,7 +59,9 @@ export function UIDesign() {
         <div className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-ink">
           <span className="text-red">[</span> FIG. 06 — DESIGN <span className="text-red">]</span>
         </div>
-        <h2 className="mb-10 font-display text-4xl text-ink md:text-6xl">UI_GALLERY</h2>
+        <h2 className="mb-10 font-display text-4xl text-ink md:text-6xl">
+          <ScrambleText text="UI_GALLERY" trigger="onScroll" autoStartDelay={200} />
+        </h2>
 
         <div className="mb-0 flex flex-wrap gap-6 border-b border-line pb-4">
           {FILTERS.map((f) => (
@@ -67,7 +70,7 @@ export function UIDesign() {
               onClick={() => setFilter(f)}
               className="group relative font-mono text-[0.7rem] uppercase tracking-[0.15em] text-ink transition-colors hover:text-red"
             >
-              [ {f} ]
+              [ <ScrambleText text={f} scrambleOnlyOnHover /> ]
               <span
                 className={`absolute -bottom-4 left-1/2 h-px -translate-x-1/2 bg-red transition-all duration-200 ${
                   filter === f ? 'w-4' : 'w-0 group-hover:w-4'
@@ -104,7 +107,9 @@ export function UIDesign() {
 
               {/* hover overlay */}
               <div className="absolute inset-0 flex flex-col justify-end bg-ink/0 p-3 opacity-0 transition-all duration-200 group-hover:bg-ink/85 group-hover:opacity-100">
-                <span className="font-display text-lg text-paper">{item.title}</span>
+                <span className="font-display text-lg text-paper">
+                  <ScrambleText text={item.title} trigger="onHover" />
+                </span>
                 <span className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-red">
                   View →
                 </span>
