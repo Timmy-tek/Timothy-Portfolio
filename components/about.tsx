@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { ScrambleText } from './scramble-text'
 import Image from 'next/image'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 import { CornerCrosshairs } from '@/components/crosshair'
@@ -32,32 +33,32 @@ const DATA = [
 export function About() {
   const ref = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const lines = ref.current?.querySelectorAll('.bio-line')
-    if (!lines) return
-    const ctx = gsap.context(() => {
-      gsap.from(lines, {
-        yPercent: 110,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power3.out',
-        stagger: 0.08,
-        scrollTrigger: {
-          trigger: ref.current,
-          start: 'top 65%',
-        },
-      })
-    }, ref)
-    return () => ctx.revert()
-  }, [])
+  // useEffect(() => {
+  //   const lines = ref.current?.querySelectorAll('.bio-line')
+  //   if (!lines) return
+  //   const ctx = gsap.context(() => {
+  //     gsap.from(lines, {
+  //       yPercent: 110,
+  //       opacity: 0,
+  //       duration: 0.7,
+  //       ease: 'power3.out',
+  //       stagger: 0.08,
+  //       scrollTrigger: {
+  //         trigger: ref.current,
+  //         start: 'top 65%',
+  //       },
+  //     })
+  //   }, ref)
+  //   return () => ctx.revert()
+  // }, [])
 
   return (
     <section id="about" className="relative border-t border-line bg-paper">
       <CornerCrosshairs />
       <div className="mx-auto max-w-[1600px] px-4 py-20 md:px-8 md:py-28">
-        <div className="mb-12 font-mono text-xs uppercase tracking-[0.2em] text-ink">
-          <span className="text-red">[</span> FIG. 03 — PROFILE <span className="text-red">]</span>
-        </div>
+        <h2 className="mb-12 font-display text-4xl text-ink md:text-6xl">
+          <ScrambleText text="PROFILE" trigger="onScroll" autoStartDelay={0} duration={200} />
+        </h2>
 
         <div ref={ref} className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           {/* LEFT */}
@@ -99,13 +100,18 @@ export function About() {
           <div className="md:col-span-8 md:pl-8">
             <div className="max-w-2xl">
               {BIO_LINES.map((line, i) => (
-                <div key={i} className="overflow-hidden">
+                <div key={i} className="mb-2 last:mb-0">
                   <p
-                    className={`bio-line py-0.5 text-xl leading-relaxed text-ink md:text-2xl ${
+                    className={`text-xl leading-relaxed text-ink md:text-2xl ${
                       i === 4 ? 'inline-block border-b-2 border-red' : ''
                     }`}
                   >
-                    {line}
+                    <ScrambleText 
+                      text={line} 
+                      trigger="onScroll" 
+                      // autoStartDelay={300 + (i * 150)}
+                      duration={200}
+                    />
                   </p>
                 </div>
               ))}
@@ -113,12 +119,12 @@ export function About() {
 
             <div className="mt-12 flex flex-wrap gap-3">
               <p className="font-mono tracking-[0.15em] text-ink">Studies:</p>
-              {['FUTA — B.TECH CS', 'ALTSCHOOL — CLOUD ENG'].map((chip) => (
+              {['FUTA — B.TECH CS', 'ALTSCHOOL — CLOUD ENG'].map((chip, i) => (
                 <span
                   key={chip}
                   className="border border-ink px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-ink"
                 >
-                  [{chip}]
+                  [<ScrambleText text={chip} trigger="onScroll" autoStartDelay={i * 100} />]
                 </span>
               ))}
             </div>

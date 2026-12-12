@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
+import { ScrambleText } from './scramble-text'
 import { CornerCrosshairs } from '@/components/crosshair'
 
 const ENTRIES = [
@@ -80,10 +81,9 @@ export function Experience() {
       <CornerCrosshairs color="var(--color-paper)" />
 
       <div ref={ref} className="relative z-20 mx-auto max-w-[1600px] px-4 py-20 md:px-8 md:py-28">
-        <div className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-paper">
-          <span className="text-red">[</span> FIG. 04 — LOG <span className="text-red">]</span>
-        </div>
-        <h2 className="mb-16 font-display text-4xl text-paper md:text-6xl">WHERE I&apos;VE WORKED</h2>
+        <h2 className="mb-16 font-display text-4xl text-paper md:text-6xl">
+          <ScrambleText text="LOG_HISTORY" trigger="onScroll" autoStartDelay={0} duration={200} />
+        </h2>
 
         <div className="relative pl-6 md:pl-10">
           {/* timeline line */}
@@ -106,7 +106,9 @@ export function Experience() {
                       [ STATUS: {e.status} ]
                     </span>
                   </div>
-                  <h3 className="font-display text-2xl text-paper md:text-3xl">{e.role}</h3>
+                  <h3 className="font-display text-2xl text-paper md:text-3xl">
+                    <ScrambleText text={e.role} trigger="onScroll" autoStartDelay={0} duration={200} scrambleSpeed={3}/>
+                  </h3>
                   <div className="font-mono text-xs uppercase tracking-[0.15em] text-paper/60">
                     {e.period}
                   </div>
@@ -114,7 +116,7 @@ export function Experience() {
                     {e.points.map((p, i) => (
                       <li key={i} className="flex gap-3 font-mono text-[0.85rem] leading-relaxed text-paper/80">
                         <span className="text-red">—</span>
-                        <span>{p}</span>
+                        <span> <ScrambleText text={p} trigger="onScroll" autoStartDelay={0} duration={200} scrambleSpeed={3}/></span>
                       </li>
                     ))}
                   </ul>

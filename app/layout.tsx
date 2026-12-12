@@ -48,7 +48,7 @@ export default function RootLayout({
       lang="en"
       className={`bg-paper ${archivo.variable} ${plexMono.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="antialiased">
+      <body className="antialiased" suppressHydrationWarning>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

@@ -1,5 +1,6 @@
 'use client'
 
+import { ScrambleText } from './scramble-text'
 import { CornerCrosshairs } from '@/components/crosshair'
 
 const COLUMNS = [
@@ -19,7 +20,9 @@ export function Stack() {
         <div className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-paper">
           <span className="text-red">[</span> FIG. 07 — INDEX <span className="text-red">]</span>
         </div>
-        <h2 className="mb-16 font-display text-4xl text-paper md:text-6xl">TECHNICAL_STACK</h2>
+        <h2 className="mb-16 font-display text-4xl text-paper md:text-6xl">
+          <ScrambleText text="TECHNICAL_STACK" trigger="onScroll" autoStartDelay={200} />
+        </h2>
 
         <div className="grid grid-cols-1 gap-y-12 border-t border-white/20 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
           {COLUMNS.map((col) => (
@@ -40,7 +43,7 @@ export function Stack() {
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span>—</span>
-                    <span>{item}</span>
+                    <ScrambleText text={item} trigger="onScroll" autoStartDelay={i * 100} />
                   </li>
                 ))}
               </ul>
